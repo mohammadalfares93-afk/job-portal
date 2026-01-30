@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة التوظيف الإلكتروني | الحكومة السورية</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚖️</text></svg>">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d5a8c;
+            --accent: #e31b23;
+            --gold: #daa520;
+            --light: #f7f9fc;
+            --dark: #0a1931;
+            --gray: #4a5568;
+            --light-gray: #e2e8f0;
+            --success: #2ecc71;
+            --info: #3498db;
+            --white: #ffffff;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* الهيدر الرئيسي */
+        .main-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 40px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .emblem {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--gold) 0%, #b8860b 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(218, 165, 32, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .emblem-inner {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .emblem-star {
+            color: var(--gold);
+            font-size: 40px;
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .title-section h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--white), var(--light-gray));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .title-section .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            color: var(--gold);
+            font-weight: 500;
+        }
+        
+        .title-section .tagline {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+        
+        /* شريط التنقل */
+        .nav-indicator {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 60px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+        }
+        
+        .nav-step.active {
+            color: var(--white);
+        }
+        
+        .step-number {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+        
+        .nav-step.active .step-number {
+            background: var(--accent);
+            transform: scale(1.1);
+        }
+        
+        /* المحتوى الرئيسي */
+        .main-content {
+            padding: 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                padding: 40px 30px;
+            }
+        }
+        
+        /* البطاقات */
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid var(--light-gray);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--secondary);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+        
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 30px;
+            color: var(--white);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .card h2 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .card p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+        
+        .card-features {
+            list-style: none;
+            margin: 25px 0;
+        }
+        
+        .card-features li {
+            padding: 12px 0;
+            border-bottom: 1px dashed var(--light-gray);
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-features li:before {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* الأزرار */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px 36px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(45, 90, 140, 0.3);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--accent), #c81010);
+            color: var(--white);
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #c81010, var(--accent));
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(227, 27, 35, 0.3);
+        }
+        
+        .btn i {
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .btn:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* معلومات إضافية */
+        .info-section {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, var(--light), var(--white));
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 20px;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .info-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        
+        /* الفوتر */
+        .main-footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 40px 60px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--gold);
+        }
+        
+        .footer-info {
+            text-align: left;
+        }
+        
+        .footer-info p {
+            margin: 5px 0;
+            opacity: 0.8;
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        /* تأثيرات خاصة */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float-particle 15s infinite linear;
+        }
+        
+        @keyframes float-particle {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-1000px) translateX(100px); opacity: 0; }
+        }
+        
+        /* التجاوب */
+        @media (max-width: 768px) {
+            .main-header {
+                padding: 30px 20px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .title-section h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-indicator {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .main-content {
+                padding: 30px 20px;
+            }
+            
+            .card {
+                padding: 30px 25px;
+            }
+            
+            .main-footer {
+                padding: 30px 20px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .footer-info {
+                text-align: center;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- الهيدر الرئيسي -->
+        <header class="main-header">
+            <div class="particles" id="particles"></div>
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="emblem">
+                        <div class="emblem-inner">
+                            <i class="fas fa-star emblem-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="title-section">
+                    <h1 class="animate__animated animate__fadeInDown">بوابة التوظيف الإلكتروني</h1>
+                    <div class="subtitle animate__animated animate__fadeInDown animate__delay-1s">الحكومة السورية</div>
+                    <p class="tagline animate__animated animate__fadeIn animate__delay-2s">نحو حكومة رقمية فعالة وشاملة</p>
+                </div>
+            </div>
+            
+            <!-- شريط خطوات التنقل -->
+            <nav class="nav-indicator">
+                <div class="nav-step active">
+                    <span class="step-number">1</span>
+                    <span>اطلاع على الشروط</span>
+                </div>
+                <div class="nav-step">
+                    <span class="step-number">2</span>
+                    <span>إعداد المستندات</span>
+                </div>
+                <div class="nav-step">
+                    <span class="step-number">3</span>
+                    <span>تقديم الطلب</span>
+                </div>
+            </nav>
+        </header>
+        
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <!-- بطاقة شروط التوظيف -->
+            <section class="card animate__animated animate__fadeInLeft">
+                <div class="card-icon">
+                    <i class="fas fa-file-contract"></i>
+                </div>
+                <h2>شروط التوظيف</h2>
+                <p>اطلع على متطلبات وشروط التوظيف في الحكومة السورية. يرجى قراءة جميع البنود بعناية قبل المتابعة.</p>
+                
+                <ul class="card-features">
+                    <li>المؤهلات العلمية المطلوبة</li>
+                    <li>المتطلبات الأساسية للمتقدمين</li>
+                    <li>المستندات والوثائق اللازمة</li>
+                    <li>الشروط العامة والخاصة</li>
+                </ul>
+                
+                <a href="https://drive.google.com/file/d/1iQNSubiaBmuC_UXQLa8wv36TwtRglWK7/view?usp=drivesdk" 
+                   class="btn btn-primary" 
+                   target="_blank">
+                    <i class="fas fa-external-link-alt"></i>
+                    عرض وتحميل شروط التوظيف
+                </a>
+                
+                <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px; border-right: 4px solid var(--info);">
+                    <p style="color: var(--gray); margin: 0; font-size: 0.95rem;">
+                        <i class="fas fa-info-circle" style="color: var(--info);"></i>
+                        سيتم فتح الملف في نافذة جديدة. يرجى حفظ نسخة للرجوع إليها عند الحاجة.
+                    </p>
+                </div>
+            </section>
+            
+            <!-- بطاقة تقديم الطلب -->
+            <section class="card animate__animated animate__fadeInRight">
+                <div class="card-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <h2>تقديم طلب التوظيف</h2>
+                <p>بعد الاطلاع على الشروط واستيفاء المتطلبات، يمكنك المتابعة لتقديم طلب التوظيف عبر النموذج الإلكتروني.</p>
+                
+                <ul class="card-features">
+                    <li>نموذج إلكتروني آمن وسريع</li>
+                    <li>حفظ تلقائي للمعلومات</li>
+                    <li>رفع المستندات إلكترونياً</li>
+                    <li>متابعة حالة الطلب</li>
+                </ul>
+                
+                <a href="https://ee.moi-sy.com/x/DEJjv6ld" 
+                   class="btn btn-secondary" 
+                   target="_blank">
+                    <i class="fas fa-paper-plane"></i>
+                    بدء تقديم الطلب
+                </a>
+                
+                <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px; border-right: 4px solid var(--success);">
+                    <p style="color: var(--gray); margin: 0; font-size: 0.95rem;">
+                        <i class="fas fa-clock" style="color: var(--success);"></i>
+                        الوقت المقدر لإكمال النموذج: 10-15 دقيقة. يرجى توفير كافة المستندات مسبقاً.
+                    </p>
+                </div>
+            </section>
+            
+            <!-- قسم المعلومات الإضافية -->
+            <section class="info-section animate__animated animate__fadeInUp">
+                <h2 style="color: var(--primary); margin-bottom: 30px; font-size: 1.8rem;">
+                    <i class="fas fa-info-circle"></i> معلومات وإرشادات هامة
+                </h2>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div>
+                            <h3 style="color: var(--primary); margin-bottom: 5px;">أمان وسرية</h3>
+                            <p style="color: var(--gray);">جميع بياناتك محمية بتقنيات تشفير متقدمة.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div>
+                            <h3 style="color: var(--primary); margin-bottom: 5px;">الدعم الفني</h3>
+                            <p style="color: var(--gray);">لديك استفسار؟ فريق الدعم جاهز لمساعدتك.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div>
+                            <h3 style="color: var(--primary); margin-bottom: 5px;">متاح على جميع الأجهزة</h3>
+                            <p style="color: var(--gray);">يمكنك التقديم من الحاسوب أو الهاتف المحمول.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <div>
+                            <h3 style="color: var(--primary); margin-bottom: 5px;">متابعة الطلب</h3>
+                            <p style="color: var(--gray);">يمكنك متابعة حالة طلبك عبر المنصة.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- الفوتر -->
+        <footer class="main-footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    الجمهورية العربية السورية
+                </div>
+                
+                <div class="footer-info">
+                    <p><i class="fas fa-phone"></i> للاستفسارات: 011-xxxxxxx</p>
+                    <p><i class="fas fa-envelope"></i> البريد الإلكتروني: info@syria.gov.sy</p>
+                    <p><i class="fas fa-clock"></i> ساعات العمل: 8:00 ص - 3:00 م</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                © 2024 الحكومة السورية - جميع الحقوق محفوظة. تم تصميم هذه البوابة بأحدث معايير الحكومة الرقمية.
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // إنشاء تأثير الجسيمات المتحركة
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 20;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // أحجام وأماكن عشوائية
+                const size = Math.random() * 10 + 5;
+                const posX = Math.random() * 100;
+                const duration = Math.random() * 20 + 10;
+                const delay = Math.random() * 5;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // تأثير التنقل التفاعلي
+        document.querySelectorAll('.nav-step').forEach(step => {
+            step.addEventListener('click', function() {
+                document.querySelectorAll('.nav-step').forEach(s => {
+                    s.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+        
+        // تأثير عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            
+            // إضافة تأثيرات للأزرار
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px) scale(1.02)';
+                });
+                
+                btn.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // تحديث التاريخ تلقائياً
+            const year = new Date().getFullYear();
+            document.querySelector('.copyright').innerHTML = 
+                `© ${year} الحكومة السورية - جميع الحقوق محفوظة. تم تصميم هذه البوابة بأحدث معايير الحكومة الرقمية.`;
+        });
+        
+        // تأثير تتبع الماوس (اختياري)
+        document.addEventListener('mousemove', function(e) {
+            const cards = document.querySelectorAll('.card');
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            cards.forEach(card => {
+                const cardRect = card.getBoundingClientRect();
+                const cardCenterX = cardRect.left + cardRect.width / 2;
+                const cardCenterY = cardRect.top + cardRect.height / 2;
+                
+                const deltaX = e.clientX - cardCenterX;
+                const deltaY = e.clientY - cardCenterY;
+                
+                const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+                const maxDistance = 300;
+                
+                if (distance < maxDistance) {
+                    const tiltX = (deltaY / maxDistance) * 3;
+                    const tiltY = (deltaX / maxDistance) * -3;
+                    
+                    card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-8px)`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
